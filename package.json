@@ -1,0 +1,25 @@
+{
+  "name": "exptrack",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "EXPTRACK — Daily Money Expense Tracker (Cloudflare Worker + D1 + mobile PWA + iPhone widget)",
+  "workspaces": [
+    "worker",
+    "pwa"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm exec --workspace worker -- wrangler dev --ip 127.0.0.1 --port 8787",
+    "dev:pwa": "npm run dev --workspace pwa",
+    "db:migrate": "npm run db:migrate --workspace worker",
+    "db:migrate:remote": "npm run db:migrate:remote --workspace worker",
+    "test": "npm run test:worker && npm run test:iphone",
+    "test:worker": "npm run test --workspace worker",
+    "test:iphone": "node iphone/test/mock-scriptable.mjs",
+    "typecheck": "npm run typecheck --workspace worker && npm run typecheck --workspace pwa",
+    "build": "npm run build --workspace pwa && npm run build --workspace worker",
+    "deploy": "npm run deploy --workspace worker"
+  }
+}

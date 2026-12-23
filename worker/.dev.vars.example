@@ -1,0 +1,3 @@
+# Wrangler local-dev secrets (copy of root PERSONAL_API_KEY).
+# `npm run setup` writes `.dev.vars` for you. NEVER commit the real `.dev.vars`.
+PERSONAL_API_KEY=replace_with_output_of_openssl_rand_hex_32
